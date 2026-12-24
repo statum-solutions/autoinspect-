@@ -1,0 +1,41 @@
+name: Įkelti į autoinspect.lt
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check – tik patikrinti ryšį, deploy – įkelti"
+        type: choice
+        options: [check, deploy]
+        default: check
+      takeover:
+        description: "Leisti pirmą įkėlimą į aplanką, kuriame jau yra failų"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Įkelti pasikeitusius failus
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+          MODE: ${{ github.event_name == 'push' && 'deploy' || inputs.mode }}
+          TAKEOVER: ${{ inputs.takeover || false }}
+        run: python3 .github/deploy.py
