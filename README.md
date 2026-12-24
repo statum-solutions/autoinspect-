@@ -13,7 +13,11 @@
 
 Страницы в `site/` собираются командой `python3 _build/build.py`. Готовые `.html`, `sitemap.xml` и `robots.txt` руками не править.
 
-- `_build/pages.py`: тексты страниц, услуги и цены. `_build/legal/`: политики и условия.
-- `_build/company.json`: реквизиты, контакты, номер GTM. `_build/places.json`: города и расстояния.
-- `site/css`, `site/js`, `site/img`, `site/send.php` правятся напрямую.
+- Три языка: литовский в корне, английский в `/en/`, русский в `/ru/`. Таблица адресов: `PATHS` в `_build/build.py`.
+- `_build/texts/{lt,en,ru}.py`: тексты страниц, услуги и цены. Во всех языках одинаковые ключи, ссылки внутри текстов пишутся литовскими адресами. `_build/legal/<язык>/`: политики и условия (главная версия литовская).
+- `_build/pages.py`: расположение блоков. `_build/icons/`: иконки Phosphor (лицензия MIT), из них собирается `site/img/icons.svg`.
+- `_build/company.json`: реквизиты, контакты, номер GTM. `_build/places.json`: города и километры, `places_ru.json`: их русские названия, `map.json`: контур Литвы (Natural Earth, public domain).
+- `site/css`, `site/js` (кроме `places.js`), `site/img`, `site/send.php` правятся напрямую.
+- Автомобиль на картинках (`site/img/auto`) это рендер 3D-модели [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept), Darmstadt Graphics Group, CC BY 4.0. Подпись внизу сайта обязательна, пока картинки используются.
+- Шрифты: Onest и Roboto Flex (широкое начертание `wide-*.woff2`), оба под лицензией OFL.
 - События для GTM (`dataLayer`): `generate_lead`, `calculate_price`, `lead_form_start`, `lead_form_error`, `contract_withdrawal`, `click_social`. Без согласия на статистику GTM не загружается.
