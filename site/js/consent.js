@@ -67,27 +67,35 @@
     if (c.a) load();
   }
 
+  var T = {
+    lt: ["Slapukų pasirinkimas", "Ar galime naudoti slapukus?", "Statistikos slapukai parodo, kas svetainėje veikia. Rinkodaros slapukai parodo, ar veikia mūsų reklama. Be jūsų sutikimo jų neįrašome.", "Slapukų politika",
+      "Būtinieji", "Įsimena šį pasirinkimą. Visada įjungti.", "Statistika", "„Google Analytics“: lankomi puslapiai ir apsilankymų šaltiniai.", "Rinkodara", "„Google Ads“: reklamos rezultatai ir mūsų reklama jau buvusiems svetainėje.",
+      "Atmesti visus", "Sutikti su visais", "Išsaugoti pasirinkimą", "Pasirinkti"],
+    en: ["Cookie choice", "May we use cookies?", "Statistics cookies show what works on this website. Marketing cookies show whether our adverts work. We do not set them without your consent.", "Cookie policy",
+      "Necessary", "Remember this choice. Always on.", "Statistics", "Google Analytics: pages visited and where visits come from.", "Marketing", "Google Ads: advert results and our adverts for people who have visited the website.",
+      "Reject all", "Accept all", "Save my choice", "Choose"],
+    ru: ["Выбор cookie", "Можно использовать cookie?", "Cookie статистики показывают, что на сайте работает. Cookie маркетинга показывают, работает ли наша реклама. Без вашего согласия мы их не записываем.", "Политика cookie",
+      "Необходимые", "Запоминают этот выбор. Всегда включены.", "Статистика", "Google Analytics: просмотренные страницы и источники визитов.", "Маркетинг", "Google Ads: результаты рекламы и наша реклама для тех, кто уже был на сайте.",
+      "Отклонить все", "Принять все", "Сохранить выбор", "Выбрать"]
+  }[d.documentElement.lang] || [];
   var box = null, opener = null;
   function close() { if (box) { box.remove(); box = null; if (opener) { opener.focus(); opener = null; } } }
   function open(full) {
     if (box) { box.remove(); }
     box = d.createElement("section");
-    box.className = "ck"; box.setAttribute("aria-label", "Slapukų pasirinkimas"); box.tabIndex = -1;
+    box.className = "ck"; box.setAttribute("aria-label", T[0]); box.tabIndex = -1;
+    var row = function (attr, on, i) { return '<label><input type="checkbox" ' + attr + (on ? " checked" : "") + "><span><b>" + T[i] + "</b> " + T[i + 1] + "</span></label>"; };
+    var btn = function (cls, k, t) { return '<button type="button" class="btn ' + cls + '" data-k="' + k + '">' + t + "</button>"; };
     box.innerHTML =
-      '<p class="ck-t">Ar galime naudoti slapukus?</p>' +
-      '<p>Statistikos slapukai parodo, kas svetainėje veikia. Rinkodaros slapukai parodo, ar veikia mūsų reklama. Be jūsų sutikimo jų neįrašome. <a href="' + POLICY + '">Slapukų politika</a></p>' +
-      '<div class="ck-o"' + (full ? "" : " hidden") + ">" +
-      '<label><input type="checkbox" checked disabled><span><b>Būtinieji</b> Įsimena šį pasirinkimą. Visada įjungti.</span></label>' +
-      '<label><input type="checkbox" name="a"' + (c && c.a ? " checked" : "") + '><span><b>Statistika</b> „Google Analytics“: lankomi puslapiai ir apsilankymų šaltiniai.</span></label>' +
-      '<label><input type="checkbox" name="m"' + (c && c.m ? " checked" : "") + '><span><b>Rinkodara</b> „Google Ads“: reklamos rezultatai ir mūsų reklama jau buvusiems svetainėje.</span></label></div>' +
-      '<div class="ck-b"><button type="button" class="btn dark" data-k="none">Atmesti visus</button><button type="button" class="btn dark" data-k="all">Sutikti su visais</button>' +
-      '<button type="button" class="btn line" data-k="more">' + (full ? "Išsaugoti pasirinkimą" : "Pasirinkti") + "</button></div>";
+      '<p class="ck-t">' + T[1] + "</p><p>" + T[2] + ' <a href="' + POLICY + '">' + T[3] + "</a></p>" +
+      '<div class="ck-o"' + (full ? "" : " hidden") + ">" + row("disabled", true, 4) + row('name="a"', c && c.a, 6) + row('name="m"', c && c.m, 8) + "</div>" +
+      '<div class="ck-b">' + btn("dark", "none", T[10]) + btn("dark", "all", T[11]) + btn("line", "more", full ? T[12] : T[13]) + "</div>";
     box.addEventListener("click", function (e) {
       var b = e.target.closest("[data-k]"); if (!b) return;
       var k = b.getAttribute("data-k"), o = box.querySelector(".ck-o");
       if (k === "none") save(0, 0);
       else if (k === "all") save(1, 1);
-      else if (o.hidden) { o.hidden = false; b.textContent = "Išsaugoti pasirinkimą"; }
+      else if (o.hidden) { o.hidden = false; b.textContent = T[12]; }
       else save(box.querySelector("[name=a]").checked, box.querySelector("[name=m]").checked);
     });
     d.body.appendChild(box);
