@@ -110,8 +110,11 @@ def pages(t, lang):
             svc = "".join(f'<label class="opt"><input type="radio" name="calc-service" value="{x[2]}" data-base="{x[3]}"{" checked" if i == 0 else ""}><span>{icon(x[4])}{t.SERVICES[x[0]][0]}</span></label>'
                           for i, x in enumerate(SERVICE_LIST) if x[3])
             svc = f'<fieldset class="opts"><legend>{CA["service"]}</legend>{svc}</fieldset>'
+        three = "" if s and fixed != "three" else f"""<fieldset class="opts two3" data-three{"" if s else " hidden"}><legend>{CA["where3"]}</legend>
+<label class="opt"><input type="radio" name="calc-where" value="same" checked><span>{CA["same"]}</span></label><label class="opt"><input type="radio" name="calc-where" value="diff"><span>{CA["diff"]}</span></label></fieldset>"""
+        more = f'<div data-more data-first="{CA["city1"]}" hidden>{combo("calc-city2", "calc-city2", CA["city2"])}{combo("calc-city3", "calc-city3", CA["city3"])}</div>' if three else ""
         return f"""<section class="calc-s" id="kaina"><div class="wrap calc" data-calc>
-<div class="fields"><h2>{h or CA['h']}</h2>{f"<p>{p}</p>" if p else ""}{svc}{combo("calc-city", "calc-city", CA["city"])}
+<div class="fields"><h2>{h or CA['h']}</h2>{f"<p>{p}</p>" if p else ""}{svc}{three}{combo("calc-city", "calc-city", CA["city"])}{more}
 <div class="res" aria-live="polite"><p class="out" data-price>{s[3] if s else 150} €</p><p class="info" data-info>{CA['start']}</p></div>
 <a class="btn" data-order data-href="/kontaktai/" href="/kontaktai/#uzklausa">{CA['go']}{icon('arrow-right')}</a>
 <div class="other" data-other hidden><h3>{CA['form_h']}</h3>{form("kita-vieta", short=True)}</div></div>
@@ -135,7 +138,6 @@ def pages(t, lang):
 
     # ---------- Pradžia ----------
     faq_html, faq_ld = faq(H["faq"])
-    m_title, m_sub, m_items, m_end, m_verdict = H["mock"]
     hero = f"""<section class="hero" data-lens>
 <div class="stage"><picture><source media="(max-width:1000px)" srcset="{asset('img/auto/herom-750.webp')} 750w, {asset('img/auto/herom-1100.webp')} 1100w" sizes="100vw">
 <img src="{asset('img/auto/hero-1600.webp')}" srcset="{asset('img/auto/hero-1600.webp')} 1600w, {asset('img/auto/hero-2400.webp')} 2400w" sizes="100vw" width="2400" height="1200" alt="{H['car']}" fetchpriority="high"></picture>
@@ -150,19 +152,15 @@ def pages(t, lang):
                    for i, (ic, (n, _)) in enumerate(zip(CHECK_ICONS, t.CHECKS)))
     texts = "".join(f'<div data-t="{i}"{"" if i == 0 else " hidden"}><h3>{n}</h3><p>{d}</p></div>' for i, (n, d) in enumerate(t.CHECKS))
     home = f"""<section class="scan" data-scan><div class="wrap head"><h2>{H['scan_h']}</h2><p>{H['scan_p']}</p></div>
-<div class="wrap"><div class="car"><div class="pic">{picture("side", H["car"], "(max-width:1400px) 100vw, 1320px")}<div class="over">{picture("sidex", H["xray"], "(max-width:1400px) 100vw, 1320px")}</div><i class="beam"></i>{spots}</div>
-<div class="sw" role="group"><button type="button" data-v="0" aria-pressed="true">{H['skin']}</button><button type="button" data-v="1" aria-pressed="false">{H['bones']}</button></div></div>
+<div class="wrap"><div class="car"><div class="pic">{picture("side", H["car"], "(max-width:1400px) 100vw, 1320px")}<div class="over">{picture("sidex", H["xray"], "(max-width:1400px) 100vw, 1320px")}</div><i class="beam"></i>{spots}</div></div>
 <div class="panel"><ul class="tabs">{tabs}</ul><div class="say" aria-live="polite">{texts}</div></div></div></section>
 
 <section class="s wrap" id="paslaugos"><h2>{H['svc_h']}</h2>{cards()}</section>
 
 {calc(h=H['price_h'], p=H['price_p'])}
 
-<section class="s wrap rep"><div class="phone" role="img" aria-label="{m_title}. {u['example']}"><div class="scr" aria-hidden="true">
-<header><img src="{asset('img/logo.svg')}" width="1618" height="142" alt=""><em>{u['example']}</em></header><h3>{m_title}</h3><p>{m_sub}</p>
-<ul>{"".join(f'<li>{icon(i)}<div><b>{a}</b><span>{b}</span></div><em class="{c}">{d}</em></li>' for i, a, b, c, d in m_items)}</ul>
-<footer>{icon('seal-check', 'i big')}<div><span>{m_end}</span><b>{m_verdict}</b></div></footer></div></div>
-<div><h2>{H['rep_h']}</h2><p>{H['rep_p']}</p><ul class="ticks">{"".join(f"<li>{icon(i, 'i big')}{x}</li>" for i, x in H['rep'])}</ul></div></section>
+<section class="s wrap rep"><div><h2>{H['rep_h']}</h2><p>{H['rep_p']}</p></div>
+<ul class="ticks">{"".join(f"<li>{icon(i, 'i big')}{x}</li>" for i, x in H['rep'])}</ul></section>
 
 <section class="how"><div class="wrap"><h2>{H['how_h']}</h2><ol>{"".join(f"<li>{icon(i, 'i big')}<h3>{a}</h3><p>{b}</p></li>" for i, a, b in H['how'])}</ol></div></section>
 
