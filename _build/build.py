@@ -182,7 +182,7 @@ def layout(p, t, lang):
 <div><h2>{C['legal_name']}</h2><ul class="req">
 <li>{u['code']} {C['code']}</li><li>{u['vat']} {C['vat_code']}</li><li>{C['address']}</li></ul></div>
 </div>
-<p class="end"><span>© 2026 {C['legal_name']}. {u['vat_note']}</span><span>{u['model']}: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener">Car Concept</a>, DGG, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></span></p>
+<p class="end"><span>© 2026 {C['legal_name']}. {u['vat_note']} {u['info']}</span><span>{u['model']}: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener">Car Concept</a>, DGG, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></span></p>
 </div></footer>
 {'' if p.get('nobar') else f'<div class="bar"><a href="{TEL}">{icon("phone-call")}{u["call"]}</a><a class="r" href="{order}">{u["order"]}</a></div>'}
 {f'<script src="{asset("js/places.js")}" defer></script>{chr(10)}' if "data-combo" in p["body"] else ""}<script src="{asset('js/main.js')}" defer></script>
