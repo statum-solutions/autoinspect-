@@ -6,11 +6,11 @@ UI = dict(
     terms_h="Terms", terms="Terms of service", refund="Refunds", privacy="Privacy policy",
     cookies="Cookie policy", cookie_set="Cookie settings", withdraw="Withdraw from contract here",
     code="Company code", vat="VAT code", vat_note="Prices include VAT.", model="3D car model",
-    all_services="All services", valid="Valid from", updated="24 December 2026", more="Details",
+    all_services="All services", valid="Valid from", updated="24 December 2026", updated_terms="25 December 2026", info="The inspection is informational.", more="Details",
     country="Lithuania", questions="Questions", from_="from",
 )
 SERVICES = {
-    "one": ("Single car inspection", "150 €", "You have your eye on one car. We drive to it, inspect it and tell you whether it is worth buying."),
+    "one": ("Single car inspection", "150 €", "You have your eye on one car. We drive to it, inspect it and tell you what we found and whether we would recommend buying it."),
     "three": ("Three car inspection", "300 €", "You are choosing between several. We inspect three and compare them. Separately that would be 450 €."),
     "pick": ("Car sourcing", "500 €", "You give us a budget and a wish list. We search, inspect and negotiate until the right car turns up."),
     "abroad": ("Inspection abroad", "On request", "The car is in Germany, Belgium or elsewhere. We inspect it before you pay."),
@@ -37,7 +37,7 @@ FORM = dict(
     phone="Phone", name="Name", service="Service", unknown="Not sure yet", link="Link to the advert",
     link_ph="Autoplius, Autogidas, mobile.de", city="Town where the car is", email="Email for the report",
     msg="Anything else we should know", send="Send request", hp="Website",
-    note='Only the phone number is required. A request is free and does not commit you to anything. How we store data is explained in the <a href="/privatumo-politika/">privacy policy</a>.',
+    note='Only the phone number is required. A request is free and does not commit you to anything. The inspection is informational and the decision to buy is yours: <a href="/paslaugu-teikimo-salygos/">terms of service</a>. How we store data is explained in the <a href="/privatumo-politika/">privacy policy</a>.',
 )
 HOME = dict(
     title="Pre-purchase car inspection across Lithuania | Autoinspect",
@@ -51,7 +51,7 @@ HOME = dict(
     svc_h="Choose your inspection", hit="Booked most often",
     price_h="The price in your town", price_p="Travel is included in Vilnius and within 25 km of it. Beyond that we add 50 € for every 100 km started, one way only.",
     rep_h="A report anyone can read",
-    rep_p="We fill in the inspection in our own app right beside the car, so photos and notes go straight into the report. Every item has a clear status, and the last page says whether the car is worth buying.",
+    rep_p="We fill in the inspection in our own app right beside the car, so photos and notes go straight into the report. Every item has a clear status, and the last page gives our recommendation. The decision to buy is yours.",
     rep=[("images", "Photos and videos of every finding"), ("list-checks", "A status for every part we checked"),
          ("wrench", "Approximate repair costs"), ("seal-check", "The inspector's conclusion and advice")],
     how_h="How it goes",
@@ -66,7 +66,7 @@ HOME = dict(
          ("How soon will I get the report?", "We call right after the inspection. The PDF usually arrives within 30 minutes to 3 hours."),
          ("What if the car is sold before you get there?", "You keep the deposit. Send us another advert within 60 days and we will count it towards the new inspection."),
          ("Do you inspect electric cars and hybrids?", "Yes. We check the body, suspension and interior and read the faults. How much battery data we can get depends on the model, so send the advert and we will tell you in advance."),
-         ("Can you guarantee the car will not break down?", "Nobody can honestly promise that. We do not take the car apart, so we judge what an inspection, measurements, diagnostics and a drive can show."),
+         ("Can you guarantee the car will not break down?", "Nobody can honestly promise that. We do not take the car apart, so we judge what an inspection, measurements, diagnostics and a drive can show. A used car can break down a week later even if everything worked on the day of the inspection. We give you information so that you decide knowing its condition."),
          ("When do I pay?", "Once the inspection is arranged you pay a deposit, 50 € for a single car. You transfer the rest after receiving the report and the invoice.")],
 )
 SVC_PAGES = {

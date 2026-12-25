@@ -6,11 +6,11 @@ UI = dict(
     terms_h="Sąlygos", terms="Paslaugų teikimo sąlygos", refund="Pinigų grąžinimas", privacy="Privatumo politika",
     cookies="Slapukų politika", cookie_set="Slapukų nustatymai", withdraw="Atsisakyti sutarties čia",
     code="Įmonės kodas", vat="PVM kodas", vat_note="Kainos nurodytos su PVM.", model="3D automobilio modelis",
-    all_services="Visos paslaugos", valid="Galioja nuo", updated="2026 m. gruodžio 24 d.", more="Plačiau",
+    all_services="Visos paslaugos", valid="Galioja nuo", updated="2026 m. gruodžio 24 d.", updated_terms="2026 m. gruodžio 25 d.", info="Patikra yra informacinio pobūdžio.", more="Plačiau",
     country="Lietuva", questions="Klausimai", from_="nuo",
 )
 SERVICES = {
-    "one": ("Vieno automobilio patikra", "150 €", "Turite nusižiūrėję konkretų automobilį. Nuvažiuojame, patikriname ir pasakome, ar verta jį pirkti."),
+    "one": ("Vieno automobilio patikra", "150 €", "Turite nusižiūrėję konkretų automobilį. Nuvažiuojame, patikriname ir pasakome, ką radome ir ar rekomenduotume pirkti."),
     "three": ("Trijų automobilių patikra", "300 €", "Renkatės iš kelių variantų. Patikriname tris ir palyginame. Atskirai kainuotų 450 €."),
     "pick": ("Automobilio parinkimas", "500 €", "Pasakote biudžetą ir pageidavimus. Ieškome, tikriname ir deramės, kol randame tinkamą."),
     "abroad": ("Patikra užsienyje", "Sutartinė", "Automobilis Vokietijoje, Belgijoje ar kitur. Patikriname prieš jums sumokant."),
@@ -37,7 +37,7 @@ FORM = dict(
     phone="Telefonas", name="Vardas", service="Paslauga", unknown="Dar nežinau", link="Skelbimo nuoroda",
     link_ph="Autoplius, Autogidas, mobile.de", city="Miestas, kur stovi automobilis", email="El. paštas ataskaitai",
     msg="Ką dar turėtume žinoti", send="Siųsti užklausą", hp="Svetainė",
-    note='Būtinas tik telefonas. Užklausa nieko nekainuoja ir neįpareigoja. Kaip saugome duomenis, rašome <a href="/privatumo-politika/">privatumo politikoje</a>.',
+    note='Būtinas tik telefonas. Užklausa nieko nekainuoja ir neįpareigoja. Patikra yra informacinio pobūdžio, pirkti ar ne sprendžiate jūs: <a href="/paslaugu-teikimo-salygos/">paslaugų teikimo sąlygos</a>. Kaip saugome duomenis, rašome <a href="/privatumo-politika/">privatumo politikoje</a>.',
 )
 HOME = dict(
     title="Automobilio patikra prieš perkant visoje Lietuvoje | Autoinspect",
@@ -51,7 +51,7 @@ HOME = dict(
     svc_h="Pasirinkite patikrą", hit="Dažniausiai užsakoma",
     price_h="Kaina jūsų mieste", price_p="Vilniuje ir 25 km aplink jį kelionė įskaičiuota. Toliau pridedame 50 € už kiekvieną pradėtą 100 km į vieną pusę.",
     rep_h="Ataskaita, kurią supras kiekvienas",
-    rep_p="Patikrą pildome savo programėlėje tiesiai prie automobilio, todėl nuotraukos ir pastabos iš karto patenka į ataskaitą. Prie kiekvieno punkto matote aiškią būseną, o pabaigoje rasite išvadą, ar verta pirkti.",
+    rep_p="Patikrą pildome savo programėlėje tiesiai prie automobilio, todėl nuotraukos ir pastabos iš karto patenka į ataskaitą. Prie kiekvieno punkto matote aiškią būseną, o pabaigoje rasite mūsų rekomendaciją. Pirkti ar ne, sprendžiate jūs.",
     rep=[("images", "Nuotraukos ir vaizdo įrašai prie kiekvieno radinio"), ("list-checks", "Būsena prie kiekvienos patikrintos dalies"),
          ("wrench", "Orientacinės remonto kainos"), ("seal-check", "Inspektoriaus išvada ir rekomendacija")],
     how_h="Kaip viskas vyksta",
@@ -66,7 +66,7 @@ HOME = dict(
          ("Kaip greitai gausiu ataskaitą?", "Paskambiname iškart po apžiūros. PDF ataskaita paprastai pasiekia jus per 30 minučių–3 valandas."),
          ("O jei automobilį parduos anksčiau, nei atvažiuosite?", "Avansas lieka jums. Atsiųskite kito automobilio skelbimą per 60 dienų ir įskaitysime jį į naują patikrą."),
          ("Ar tikrinate elektromobilius ir hibridus?", "Taip. Apžiūrime kėbulą, važiuoklę ir saloną, nuskaitome klaidas. Kiek duomenų apie bateriją pavyks gauti, priklauso nuo modelio, todėl atsiųskite skelbimą ir pasakysime iš anksto."),
-         ("Ar galite garantuoti, kad automobilis nesuges?", "Tokios garantijos niekas sąžiningai duoti negali. Automobilio neardome, todėl vertiname tai, ką galima nustatyti apžiūra, matavimais, diagnostika ir važiuojant."),
+         ("Ar galite garantuoti, kad automobilis nesuges?", "Tokios garantijos niekas sąžiningai duoti negali. Automobilio neardome, todėl vertiname tai, ką galima nustatyti apžiūra, matavimais, diagnostika ir važiuojant. Naudotas automobilis gali sugesti ir kitą savaitę, net jei patikros dieną viskas veikė. Mes suteikiame informaciją, kad sprendimą priimtumėte žinodami jo būklę."),
          ("Kada reikia mokėti?", "Suderinus apžiūrą sumokate avansą, vieno automobilio patikrai tai 50 €. Likutį pervedate gavę ataskaitą ir sąskaitą.")],
 )
 SVC_PAGES = {

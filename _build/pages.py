@@ -228,7 +228,7 @@ def pages(t, lang):
     # ---------- Teisiniai ----------
     for k, path in (("terms", "/paslaugu-teikimo-salygos/"), ("refund", "/grazinimo-politika/"), ("privacy", "/privatumo-politika/"), ("cookies", "/slapuku-politika/")):
         h1, desc = t.LEGAL[k]
-        out.append(dict(path=path, title=f"{h1} | Autoinspect", desc=desc, crumbs=[(h1, path)], hero=ph(h1, f"{u['valid']} {u['updated']}"),
+        out.append(dict(path=path, title=f"{h1} | Autoinspect", desc=desc, crumbs=[(h1, path)], hero=ph(h1, f"{u['valid']} {u['updated_terms' if k == 'terms' else 'updated']}"),
                         body=f'<div class="wrap art legal">{f"<p class=sumup>{t.LEGAL_NOTE}</p>" if t.LEGAL_NOTE else ""}{(HERE / "legal" / lang / f"{k}.html").read_text()}</div>'))
 
     P = t.WITHDRAW
