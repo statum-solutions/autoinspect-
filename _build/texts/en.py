@@ -7,7 +7,7 @@ UI = dict(
     cookies="Cookie policy", cookie_set="Cookie settings", withdraw="Withdraw from contract here",
     code="Company code", vat="VAT code", vat_note="Prices include VAT.", model="3D car model",
     all_services="All services", valid="Valid from", updated="24 December 2026", more="Details",
-    country="Lithuania", questions="Questions", example="Example", from_="from",
+    country="Lithuania", questions="Questions", from_="from",
 )
 SERVICES = {
     "one": ("Single car inspection", "150 €", "You have your eye on one car. We drive to it, inspect it and tell you whether it is worth buying."),
@@ -28,6 +28,7 @@ CHECKS = [
     ("Negotiation", "We turn the faults we found into arguments and talk to the seller about the price."),
 ]
 CALC = dict(
+    where3="Where are the three cars", same="In one town", diff="In different towns", city1="Town of the first car", city2="Town of the second car", city3="Town of the third car",
     h="What your inspection will cost", h2="Work out your price", service="Service", city="Where is the car",
     ph="Choose or type a town", open="Show the list of towns", start="Choose a town to see the price including travel.",
     go="Book at this price", map="Map of Lithuania: choose a town", form_h="Write to us and we will reply with a price",
@@ -47,18 +48,12 @@ HOME = dict(
     facts=[("map-trifold", "All of Lithuania", "we go to the seller"), ("clock", "1–2 hours", "on the car"),
            ("phone-call", "A call right away", "as soon as we finish"), ("file-pdf", "PDF report", "in 30 min to 3 hours")],
     scan_h="What we see and the advert does not show", scan_p="Every inspection covers ten areas. Pick one to see where it is and what we check there.",
-    skin="Outside", bones="See through",
     svc_h="Choose your inspection", hit="Booked most often",
     price_h="The price in your town", price_p="Travel is included in Vilnius and within 25 km of it. Beyond that we add 50 € for every 100 km started, one way only.",
     rep_h="A report anyone can read",
     rep_p="We fill in the inspection in our own app right beside the car, so photos and notes go straight into the report. Every item has a clear status, and the last page says whether the car is worth buying.",
     rep=[("images", "Photos and videos of every finding"), ("list-checks", "A status for every part we checked"),
          ("wrench", "Approximate repair costs"), ("seal-check", "The inspector's conclusion and advice")],
-    mock=("Inspection report", "Estate, 2018, diesel", [
-        ("paint-roller", "Body and paint", "Rear wing repainted", "mid", "Minor fault"),
-        ("engine", "Engine", "Nothing to report", "ok", "In order"),
-        ("tire", "Brakes", "Front pads worn out", "bad", "Needs repair"),
-        ("cpu", "Diagnostics", "No faults", "ok", "In order")], "Conclusion", "Buy, at a lower price"),
     how_h="How it goes",
     how=[("link", "You send the advert", "A link and the town are enough. We confirm the price and tell you when we can go."),
          ("handshake", "We arrange it with the seller", "We call them ourselves. Once the time is set, you pay the deposit."),
@@ -78,7 +73,7 @@ SVC_PAGES = {
     "one": dict(
         title="Single car inspection before you buy, 150 € | Autoinspect",
         desc="We go to the seller, check the body, engine and electronics and take a test drive. A call right away, PDF report in 30 min to 3 hours. 150 € including VAT.",
-        lead="You found a car and want to know what is behind the nice photos. We will look at it for you.",
+        lead="You found a car and want to know its real condition. We will go and inspect it, and you do not have to be there.",
         body=[("list-checks", "What is included", "{checks}"),
               ("map-pin", "What we need from you", "<p>A link to the advert and the town. If you have already spoken to the seller, tell us what they promised and we will check exactly that. We do the calling, the scheduling and the driving.</p><p>We inspect at private sellers, car markets, used car lots and dealerships. The price is the same everywhere.</p>"),
               ("warning", "When an inspection is shorter", "<p>Sometimes the seller will not allow a test drive or a connection to the car's computer. Sometimes the car is dirty or it is already dark. Then we check everything we can and mark the rest in the report as not checked.</p>")],
@@ -91,10 +86,10 @@ SVC_PAGES = {
         desc="We inspect three cars of your choice and compare which is best. 300 € including VAT instead of 450 €, three PDF reports with photos.",
         lead="When the adverts look alike and the prices are a few hundred euros apart, three reports side by side make the choice easy.",
         body=[("list-checks", "How it works", "<p>Send three adverts at once or one at a time. Each car gets the full inspection, the same as when you book one: from paint thickness to the test drive.</p><p>You get three separate reports and one clear comparison: which car to buy, which one only at a discount, and which to leave for someone else.</p>"),
-              ("currency-eur", "Why three for the price of two", "<p>Visiting several sellers in one trip is cheaper for us too. That is why three cars cost 300 €, although separately they would be 450 €.</p>"),
+              ("currency-eur", "Why three for the price of two", "<p>Visiting several sellers in one trip is cheaper for us too. That is why three cars cost 300 €, although separately they would be 450 €.</p><p>We charge travel to a town once, not for each car. If all three are in Kaunas, you pay 300 € plus 50 € for travel. Driving around within the town costs nothing.</p>"),
               ("seal-check", "If the first one is right", '<p>It happens. Tell us the others are no longer needed and we will settle up for the work already done. The rules are in the <a href="/grazinimo-politika/">refund policy</a>.</p>')],
         facts=[("Duration", "1–2 days"), ("Deposit", "150 €"), ("Balance", "150 € after the reports"), ("Travel in Vilnius", "Included"), ("Beyond 25 km", "+50 € per 100 km")],
-        faq=[("Do the cars have to be in the same town?", "Not necessarily. If they are in different towns, we work out the travel cost and confirm it before we start."),
+        faq=[("Do the cars have to be in the same town?", "Not necessarily, but it is cheaper. When all three are in one town, you pay for travel once. When the towns differ, we add travel to each of them. We confirm the total before we start."),
              ("Can I swap one of the three cars?", "Yes, as long as we have not inspected it yet. Send another advert."),
              ("Do I have to pick all three at once?", "No. Start with one and send the others later.")]),
     "pick": dict(
@@ -131,7 +126,7 @@ PRICES = dict(
     h1="How much a car inspection costs",
     lead="Inspecting one car costs 150 €, three cars 300 €. Travel is added if the car is more than 25 km from Vilnius.",
     table_h="Price by town", cols=("Town", "From Vilnius", "One car", "Three cars"), here="Local",
-    note="Distances are approximate, by road. The three car price applies when all three are in the same town or on the way. We confirm the final price before you book.",
+    note="Distances are approximate, by road. The three car price applies when all three are in the same town: travel is charged once. If the towns differ, travel to each of them is added. We confirm the final price before you book.",
     other_h="Other services", other=[("pick", "500 €, fuel separate"), ("abroad", "By country and route")], pay_h="About payment",
     faq=[("How do you calculate travel?", "Travel is included in Vilnius and within 25 km of it. Beyond that we add 50 € for every 100 km started, one way. You do not pay for the way back."),
          ("Does the price include VAT?", "Yes, all prices on this site include VAT. You will get an invoice."),
@@ -148,7 +143,7 @@ GUIDE = dict(
            ("cpu", "Diagnostics", "<p>A cheap scanner shows only some of the faults. The important thing is whether the codes were cleared just before you came. Incomplete self-tests and a short distance since clearing give that away.</p>"),
            ("steering-wheel", "Test drive", "<p>Drive for at least fifteen minutes: in town, faster and over bumps. Turn the music off. Listen for knocks and notice whether the car pulls to one side under braking. An automatic should shift without thumps both cold and warm.</p>"),
            ("seat", "Interior and mileage", "<p>A worn wheel, shiny pedals and a sagging seat do not go with 120,000 km. Press every button: windows, heating, camera, air conditioning. Small faults on a newer car often cost more than brakes.</p>")],
-    end_h="When to call us", end="<p>When the car has passed your own check and you are thinking about paying the seller a deposit. That is the time to spend 150 € and learn what cannot be seen without a gauge, diagnostics and experience.</p>",
+    end_h="When to call us", end="<p>Whenever it suits you. Some people call because they know little about cars, others know cars but have doubts or no time to drive over. You can also book before seeing the car: you spot an advert, send us the link, and we go to the seller.</p><p>After the inspection we call and explain everything in plain words. Many clients decide right then, even without having seen the car themselves.</p>",
 )
 CONTACT = dict(
     title="Contact us and book a car inspection | Autoinspect",

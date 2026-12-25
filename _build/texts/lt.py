@@ -7,7 +7,7 @@ UI = dict(
     cookies="Slapukų politika", cookie_set="Slapukų nustatymai", withdraw="Atsisakyti sutarties čia",
     code="Įmonės kodas", vat="PVM kodas", vat_note="Kainos nurodytos su PVM.", model="3D automobilio modelis",
     all_services="Visos paslaugos", valid="Galioja nuo", updated="2026 m. gruodžio 24 d.", more="Plačiau",
-    country="Lietuva", questions="Klausimai", example="Pavyzdys", from_="nuo",
+    country="Lietuva", questions="Klausimai", from_="nuo",
 )
 SERVICES = {
     "one": ("Vieno automobilio patikra", "150 €", "Turite nusižiūrėję konkretų automobilį. Nuvažiuojame, patikriname ir pasakome, ar verta jį pirkti."),
@@ -28,6 +28,7 @@ CHECKS = [
     ("Derybos", "Surastus trūkumus paverčiame argumentais ir kalbamės su pardavėju dėl kainos."),
 ]
 CALC = dict(
+    where3="Kur stovi visi trys", same="Viename mieste", diff="Skirtinguose miestuose", city1="Pirmo automobilio miestas", city2="Antro automobilio miestas", city3="Trečio automobilio miestas",
     h="Kiek kainuos jūsų patikra", h2="Suskaičiuokite savo kainą", service="Paslauga", city="Kur stovi automobilis",
     ph="Pasirinkite arba įrašykite miestą", open="Rodyti miestų sąrašą", start="Pasirinkite miestą ir pamatysite kainą su kelione.",
     go="Užsakyti už šią kainą", map="Lietuvos žemėlapis: pasirinkite miestą", form_h="Parašykite mums, atsakysime su kaina",
@@ -47,18 +48,12 @@ HOME = dict(
     facts=[("map-trifold", "Visa Lietuva", "atvykstame pas pardavėją"), ("clock", "1–2 valandos", "trunka apžiūra"),
            ("phone-call", "Skambutis iš karto", "vos baigę apžiūrą"), ("file-pdf", "PDF ataskaita", "per 30 min.–3 val.")],
     scan_h="Ką matome mes, bet nematote skelbime", scan_p="Kiekviena patikra apima dešimt dalių. Pasirinkite dalį ir pamatysite, kur ji yra ir ką joje tikriname.",
-    skin="Išorė", bones="Peršviesti",
     svc_h="Pasirinkite patikrą", hit="Dažniausiai užsakoma",
     price_h="Kaina jūsų mieste", price_p="Vilniuje ir 25 km aplink jį kelionė įskaičiuota. Toliau pridedame 50 € už kiekvieną pradėtą 100 km į vieną pusę.",
     rep_h="Ataskaita, kurią supras kiekvienas",
     rep_p="Patikrą pildome savo programėlėje tiesiai prie automobilio, todėl nuotraukos ir pastabos iš karto patenka į ataskaitą. Prie kiekvieno punkto matote aiškią būseną, o pabaigoje rasite išvadą, ar verta pirkti.",
     rep=[("images", "Nuotraukos ir vaizdo įrašai prie kiekvieno radinio"), ("list-checks", "Būsena prie kiekvienos patikrintos dalies"),
          ("wrench", "Orientacinės remonto kainos"), ("seal-check", "Inspektoriaus išvada ir rekomendacija")],
-    mock=("Patikros ataskaita", "Universalas, 2018 m., dyzelinas", [
-        ("paint-roller", "Kėbulas ir dažai", "Perdažytas galinis sparnas", "mid", "Mažas defektas"),
-        ("engine", "Variklis", "Pastabų nėra", "ok", "Tvarkoje"),
-        ("tire", "Stabdžiai", "Nudilusios priekinės kaladėlės", "bad", "Reikia remonto"),
-        ("cpu", "Diagnostika", "Klaidų nėra", "ok", "Tvarkoje")], "Išvada", "Pirkti nusiderėjus"),
     how_h="Kaip viskas vyksta",
     how=[("link", "Atsiunčiate skelbimą", "Užtenka nuorodos ir miesto. Patvirtiname kainą ir pasakome, kada galime važiuoti."),
          ("handshake", "Susitariame su pardavėju", "Skambiname jam patys. Kai laikas aiškus, sumokate avansą."),
@@ -78,7 +73,7 @@ SVC_PAGES = {
     "one": dict(
         title="Vieno automobilio patikra prieš perkant, 150 € | Autoinspect",
         desc="Atvykstame pas pardavėją, patikriname kėbulą, variklį, elektroniką ir važiuojame. Skambutis iš karto, PDF ataskaita per 30 min.–3 val. Kaina 150 € su PVM.",
-        lead="Radote automobilį ir norite žinoti, kas slypi po gražiomis nuotraukomis. Pažiūrėsime vietoje jūsų.",
+        lead="Radote automobilį ir norite žinoti, kokia tikroji jo būklė. Nuvažiuosime ir patikrinsime, jums patiems vykti nebūtina.",
         body=[("list-checks", "Kas įeina", "{checks}"),
               ("map-pin", "Ko reikia iš jūsų", "<p>Skelbimo nuorodos ir miesto. Jei jau kalbėjote su pardavėju, pasakykite, ką jis pažadėjo, ir patikrinsime būtent tai. Toliau skambiname, deriname laiką ir važiuojame mes.</p><p>Tikriname pas privatų pardavėją, turguje, aikštelėje ir salone. Kaina visur vienoda.</p>"),
               ("warning", "Kada patikra būna trumpesnė", "<p>Kartais pardavėjas neleidžia važiuoti arba prisijungti prie automobilio kompiuterio. Kartais automobilis purvinas ar jau sutemę. Tokiu atveju patikriname viską, ką galima, o likusias vietas ataskaitoje pažymime kaip nepatikrintas.</p>")],
@@ -91,10 +86,10 @@ SVC_PAGES = {
         desc="Patikriname tris jūsų pasirinktus automobilius ir palyginame, kuris geriausias. 300 € su PVM vietoj 450 €, trys PDF ataskaitos su nuotraukomis.",
         lead="Kai skelbimai panašūs, o kainos skiriasi keliais šimtais eurų, lengviausia spręsti pamačius tris ataskaitas šalia.",
         body=[("list-checks", "Kaip tai veikia", "<p>Atsiunčiate tris skelbimus iš karto arba po vieną. Kiekvieną automobilį tikriname visa apimtimi, kaip ir užsakius vieną patikrą: nuo dažų storio iki bandomojo važiavimo.</p><p>Gaunate tris atskiras ataskaitas ir vieną aiškų palyginimą: kurį verta pirkti, kurį tik nusiderėjus, o kurį geriau palikti kitam.</p>"),
-              ("currency-eur", "Kodėl trys, o kaina kaip už du", "<p>Aplankyti kelis pardavėjus viena kelione pigiau ir mums. Todėl tris automobilius tikriname už 300 €, nors atskirai kainuotų 450 €.</p>"),
+              ("currency-eur", "Kodėl trys, o kaina kaip už du", "<p>Aplankyti kelis pardavėjus viena kelione pigiau ir mums. Todėl tris automobilius tikriname už 300 €, nors atskirai kainuotų 450 €.</p><p>Kelionę iki miesto skaičiuojame vieną kartą, o ne už kiekvieną automobilį. Jei visi trys Kaune, sumokate 300 € ir 50 € už kelionę. Važinėjimas pačiame mieste nieko nekainuoja.</p>"),
               ("seal-check", "Jei jau pirmas tinka", '<p>Taip nutinka. Pasakykite, kad likusių tikrinti nebereikia, ir sutarsime dėl pinigų pagal tai, kiek darbo jau atlikta. Tvarka surašyta <a href="/grazinimo-politika/">grąžinimo politikoje</a>.</p>')],
         facts=[("Trukmė", "1–2 dienos"), ("Avansas", "150 €"), ("Likutis", "150 € gavus ataskaitas"), ("Kelionė Vilniuje", "Įskaičiuota"), ("Toliau nei 25 km", "+50 € už 100 km")],
-        faq=[("Ar automobiliai turi būti tame pačiame mieste?", "Nebūtinai. Jei jie skirtinguose miestuose, kelionės kainą suskaičiuojame ir patvirtiname prieš pradėdami."),
+        faq=[("Ar automobiliai turi būti tame pačiame mieste?", "Nebūtinai, bet taip pigiau. Kai visi viename mieste, už kelionę mokate vieną kartą. Kai miestai skirtingi, pridedame kelionę iki kiekvieno iš jų. Bendrą kainą patvirtiname prieš pradėdami."),
              ("Ar galiu pakeisti vieną iš trijų automobilių?", "Taip, kol jo dar nepatikrinome. Atsiųskite kitą skelbimą."),
              ("Ar reikia rinktis visus tris iš karto?", "Ne. Galite pradėti nuo vieno, o kitus atsiųsti vėliau.")]),
     "pick": dict(
@@ -131,7 +126,7 @@ PRICES = dict(
     h1="Kiek kainuoja automobilio patikra",
     lead="Vieno automobilio patikra kainuoja 150 €, trijų 300 €. Prie jų prisideda kelionė, jei automobilis toliau nei 25 km nuo Vilniaus.",
     table_h="Kaina pagal miestą", cols=("Miestas", "Nuo Vilniaus", "Vienas automobilis", "Trys automobiliai"), here="Vietoje",
-    note="Atstumai apytiksliai, keliais. Trijų automobilių kaina galioja, kai visi trys stovi tame pačiame mieste ar pakeliui. Galutinę kainą patvirtiname prieš užsakymą.",
+    note="Atstumai apytiksliai, keliais. Trijų automobilių kaina galioja, kai visi trys stovi tame pačiame mieste: kelionė skaičiuojama vieną kartą. Jei miestai skirtingi, pridedama kelionė iki kiekvieno iš jų. Galutinę kainą patvirtiname prieš užsakymą.",
     other_h="Kitos paslaugos", other=[("pick", "500 €, kuras atskirai"), ("abroad", "Pagal šalį ir maršrutą")], pay_h="Apie mokėjimą",
     faq=[("Kaip skaičiuojate kelionę?", "Vilniuje ir 25 km aplink jį kelionė įskaičiuota. Toliau pridedame 50 € už kiekvieną pradėtą 100 km į vieną pusę. Už grįžimą nemokate."),
          ("Ar kaina su PVM?", "Taip, visos svetainėje nurodytos kainos yra su PVM. Gausite sąskaitą faktūrą."),
@@ -148,7 +143,7 @@ GUIDE = dict(
            ("cpu", "Diagnostika", "<p>Pigus skaitytuvas parodys tik dalį klaidų. Svarbiausia atkreipti dėmesį, ar klaidos nebuvo ištrintos ką tik prieš jums atvykstant. Tai rodo neužbaigti savikontrolės testai ir trumpas nuvažiuotas atstumas nuo trynimo.</p>"),
            ("steering-wheel", "Važiavimas", "<p>Važiuokite bent penkiolika minučių: mieste, greičiau ir per nelygumus. Išjunkite muziką. Klausykite, ar nebeldžia, ir jauskite, ar stabdant automobilio netraukia į šoną. Automatinė dėžė turi perjungti be smūgių ir šalta, ir įšilusi.</p>"),
            ("seat", "Salonas ir rida", "<p>Nutrintas vairas, blizgantys pedalai ir įdubusi sėdynė su 120 000 km rida nedera. Įjunkite kiekvieną mygtuką: langus, šildymą, kamerą, kondicionierių. Smulkūs gedimai naujesniame automobilyje neretai kainuoja daugiau nei stabdžiai.</p>")],
-    end_h="Kada kviesti mus", end='<p>Kai automobilis praėjo jūsų patikrą ir jau galvojate apie avansą pardavėjui. Tada verta skirti 150 € ir sužinoti tai, ko be matuoklio, diagnostikos ir patirties nesimato.</p>',
+    end_h="Kada kviesti mus", end="<p>Kada tik jums patogu. Vieni kviečia, nes nesupranta apie automobilius, kiti supranta, bet abejoja arba neturi laiko važiuoti. Galite užsakyti ir automobilio dar nematę: pamatėte skelbimą, atsiuntėte nuorodą, o pas pardavėją nuvažiuojame mes.</p><p>Po patikros paskambiname ir paaiškiname viską paprastai. Daug klientų tada iš karto apsisprendžia, net jei patys automobilio gyvai nematė.</p>",
 )
 CONTACT = dict(
     title="Kontaktai ir patikros užsakymas | Autoinspect",

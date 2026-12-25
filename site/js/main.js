@@ -9,6 +9,7 @@
   var T = {
     lt: {
       start: "Pasirinkite miestą ir pamatysite kainą su kelione.", inc: "{c}: kelionė į kainą jau įskaičiuota.",
+      many: "{c}. Patikra {b} €, kelionė {a} €.", more: "Nurodykite visų trijų automobilių miestus. Kol kas: {c}.",
       far: "{c}, apie {k} km nuo Vilniaus: {b} € patikra ir {a} € kelionė.", deal: "Sutartinė kaina",
       other: "Panašu, kad „{c}“ ne Lietuvoje. Kaina sutartinė, palikite numerį ir susisieksime. Mažas Lietuvos kaimas? Pasirinkite artimiausią miestą.",
       free: "„{c}“ sąraše nėra. Kaina sutartinė", sending: "Siunčiama…", fail: "Išsiųsti nepavyko. Bandykite dar kartą arba susisiekite kitu būdu.",
@@ -16,6 +17,7 @@
     },
     en: {
       start: "Choose a town to see the price including travel.", inc: "{c}: travel is already included.",
+      many: "{c}. Inspection {b} €, travel {a} €.", more: "Enter the towns of all three cars. So far: {c}.",
       far: "{c}, about {k} km from Vilnius: {b} € inspection and {a} € travel.", deal: "Price on request",
       other: "“{c}” does not seem to be in Lithuania. The price is by agreement, so leave your number and we will get in touch. A small village in Lithuania? Choose the nearest town.",
       free: "“{c}” is not on the list. Price on request", sending: "Sending…", fail: "Sending failed. Try again or contact us another way.",
@@ -23,6 +25,7 @@
     },
     ru: {
       start: "Выберите город и увидите цену вместе с дорогой.", inc: "{c}: дорога уже включена в цену.",
+      many: "{c}. Проверка {b} €, дорога {a} €.", more: "Укажите города всех трёх машин. Пока: {c}.",
       far: "{c}, около {k} км от Вильнюса: {b} € проверка и {a} € дорога.", deal: "Цена договорная",
       other: "Похоже, «{c}» находится не в Литве. Цена договорная: оставьте номер, и мы свяжемся. Небольшая деревня в Литве? Выберите ближайший город.",
       free: "«{c}» нет в списке. Цена договорная", sending: "Отправляем…", fail: "Отправить не удалось. Попробуйте ещё раз или свяжитесь другим способом.",
@@ -50,9 +53,8 @@
   });
 
   /* ---------- Meniu ---------- */
-  var burger = qs(".burger"), nav = qs("#nav"), top = qs(".top"), logo = qs(".logo");
+  var burger = qs(".burger"), nav = qs("#nav"), top = qs(".top");
   function measure() {
-    root.style.setProperty("--lh", (w.innerWidth <= 640 ? logo.offsetHeight + 12 : 0) + "px");
     root.style.setProperty("--navtop", Math.max(0, top.getBoundingClientRect().bottom) + "px");
   }
   function menu(open) {
@@ -123,23 +125,26 @@
   /* ---------- Peršvietimas: dešimt patikros dalių ---------- */
   var scan = qs("[data-scan]");
   if (scan) (function () {
-    var car = qs(".car", scan), sw = qsa("[data-v]", scan), tabs = qsa(".tabs button", scan), spots = qsa(".spot", scan), txt = qsa("[data-t]", scan), busy = 0;
+    var car = qs(".car", scan), tabs = qsa(".tabs button", scan), spots = qsa(".spot", scan), txt = qsa("[data-t]", scan), busy = 0, loop = 0, on = false;
+    /* spindulys peršviečia automobilį, po 15 s grįžta atgal ir taip kartojasi, kol blokas matomas */
     function wipe(v) {
+      on = v;
       car.classList.add("busy"); car.classList.toggle("x-on", v); clearTimeout(busy);
       busy = setTimeout(function () { car.classList.remove("busy"); }, still ? 0 : 2500);
-      sw.forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-v") === "1") === v)); });
     }
     function pick(i) {
       tabs.forEach(function (b, n) { b.setAttribute("aria-pressed", String(n === i)); });
       spots.forEach(function (b, n) { b.classList.toggle("on", n === i); });
       txt.forEach(function (b, n) { b.hidden = n !== i; });
     }
-    sw.forEach(function (b) { b.addEventListener("click", function () { wipe(b.getAttribute("data-v") === "1"); }); });
     tabs.concat(spots).forEach(function (b) { b.addEventListener("click", function () { pick(+b.getAttribute("data-i")); }); });
     pick(0);
-    if (!w.IntersectionObserver) return wipe(true);
-    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); setTimeout(function () { wipe(true); }, 500); } }, { threshold: .5 });
-    io.observe(qs(".pic", car));
+    if (still || !w.IntersectionObserver) return wipe(true);
+    new IntersectionObserver(function (e) {
+      clearInterval(loop); clearTimeout(loop);
+      if (!e[0].isIntersecting) return;
+      loop = setTimeout(function () { wipe(!on); loop = setInterval(function () { wipe(!on); }, 15000); }, on ? 15000 : 500);
+    }, { threshold: .5 }).observe(qs(".pic", car));
   })();
 
   /* ---------- Miestų sąrašas ---------- */
@@ -206,33 +211,56 @@
     var city = qs("[name=calc-city]", box), out = qs("[data-price]", box), info = qs("[data-info]", box), go = qs("[data-order]", box);
     var other = qs("[data-other]", box), map = qs("[data-map]", box), road = qs("[data-road]", box), sent = "", timer = 0;
     var svcs = qsa("[name=calc-service]", box);
+    var three = qs("[data-three]", box), more = qs("[data-more]", box), extraCity = more ? qsa("input", more) : [];
+    var label = qs("label[for=calc-city]", box), where = label.textContent;
+    function apart() { return !!three && !three.hidden && qs("[value=diff]", three).checked; }
     function svc() { return svcs.filter(function (s) { return s.type !== "radio" || s.checked; })[0]; }
     function render(done) {
-      var o = svc(), base = +o.getAttribute("data-base"), v = city.value.trim(), hit = find(v), add = hit ? extra(hit[1]) : 0;
-      /* kol rašoma ir dar yra tinkamų miestų, neskubame sakyti, kad vietos nėra */
-      var foreign = !!v && !hit && (done || !match(v).length);
+      var o = svc(), base = +o.getAttribute("data-base");
+      if (three) { three.hidden = o.value.indexOf("Trij") !== 0; more.hidden = !apart(); label.textContent = apart() ? more.getAttribute("data-first") : where; }
+      var all = [city].concat(apart() ? extraCity : []).map(function (i) { return i.value.trim(); }), full = all.filter(Boolean);
+      var hits = [], add = 0, alien = "";
+      full.forEach(function (v) {
+        var p = find(v);
+        /* kelionė į tą patį miestą skaičiuojama vieną kartą */
+        if (p) { if (hits.indexOf(p) < 0) { hits.push(p); add += extra(p[1]); } }
+        /* kol rašoma ir dar yra tinkamų miestų, neskubame sakyti, kad vietos nėra */
+        else if (done || !match(v).length) alien = alien || v;
+      });
+      var foreign = !!alien, hit = hits[0], ready = hit && full.length === all.length && !foreign;
+      var names = hits.map(name).join(", "), key = hits.map(function (p) { return p[0]; }).join(", ");
       out.textContent = foreign ? T.deal : (base + add) + " €"; out.classList.toggle("txt", foreign);
       other.hidden = !foreign; go.hidden = foreign;
-      info.textContent = foreign ? say("other", { c: v }) : !hit ? T.start : say(add ? "far" : "inc", { c: name(hit), k: hit[1], b: base, a: add });
-      qs("[name=service]", other).value = o.value; qs("[name=city]", other).value = v;
+      info.textContent = foreign ? say("other", { c: alien }) : !hit ? T.start : full.length < all.length ? say("more", { c: names })
+        : hits.length > 1 ? say("many", { c: names, b: base, a: add }) : say(add ? "far" : "inc", { c: names, k: hit[1], b: base, a: add });
+      qs("[name=service]", other).value = o.value; qs("[name=city]", other).value = full.join(", ").slice(0, 100);
       if (map) {
-        var g0 = null;
-        qsa("[data-city]", map).forEach(function (g) { var on = hit && g.getAttribute("data-city") === hit[0]; g.classList.toggle("on", !!on); if (on) g0 = qs("circle", g); });
-        road.setAttribute("x2", g0 ? g0.getAttribute("cx") : road.getAttribute("x1")); road.setAttribute("y2", g0 ? g0.getAttribute("cy") : road.getAttribute("y1"));
+        qsa("[data-road]", map).forEach(function (l, i) { if (i) l.remove(); });
+        road.setAttribute("x2", road.getAttribute("x1")); road.setAttribute("y2", road.getAttribute("y1"));
+        qsa("[data-city]", map).forEach(function (g) {
+          var on = hits.some(function (p) { return p[0] === g.getAttribute("data-city"); }), dot = qs("circle", g);
+          g.classList.toggle("on", on); if (!on) return;
+          var l = road.cloneNode(); l.setAttribute("x2", dot.getAttribute("cx")); l.setAttribute("y2", dot.getAttribute("cy"));
+          road.parentNode.insertBefore(l, road.nextSibling);
+        });
       }
       clearTimeout(timer);
-      if (hit && sent !== o.value + hit[0]) timer = setTimeout(function () {
-        sent = o.value + hit[0];
-        track("calculate_price", { service: o.value, city: hit[0], value: base + add });
+      if (ready && sent !== o.value + key) timer = setTimeout(function () {
+        sent = o.value + key;
+        track("calculate_price", { service: o.value, city: key, value: base + add });
       }, 1200);
-      go.href = go.getAttribute("data-href") + "?paslauga=" + encodeURIComponent(o.value) + (hit ? "&miestas=" + encodeURIComponent(hit[0]) : "") + "#uzklausa";
+      go.href = go.getAttribute("data-href") + "?paslauga=" + encodeURIComponent(o.value) + (hit ? "&miestas=" + encodeURIComponent(key) : "") + "#uzklausa";
     }
     svcs.forEach(function (s) { s.addEventListener("change", function () { render(true); }); });
-    city.addEventListener("input", function () { render(false); });
-    city.addEventListener("change", function () { render(true); });
+    [city].concat(extraCity).forEach(function (i) {
+      i.addEventListener("input", function () { render(false); });
+      i.addEventListener("change", function () { render(true); });
+    });
+    if (three) three.addEventListener("change", function () { render(true); });
     if (map) map.addEventListener("click", function (e) {
       var g = e.target.closest("[data-city]"); if (!g) return;
-      city.value = name(find(g.getAttribute("data-city"))); render(true);
+      var to = apart() ? [city].concat(extraCity).filter(function (i) { return !i.value.trim(); })[0] || city : city;
+      to.value = name(find(g.getAttribute("data-city"))); render(true);
     });
     render(true);
   });
@@ -244,11 +272,11 @@
     var lead = qs("[name=form]", form).value === "uzklausa", s = qs("[name=service]", form), c = qs("[name=city]", form);
     if (q && s && s.options) {
       if (q.get("paslauga")) qsa("option", s).forEach(function (o) { if (o.value === q.get("paslauga")) s.value = o.value; });
-      if (q.get("miestas")) { var p = find(q.get("miestas")); c.value = p ? name(p) : q.get("miestas").slice(0, 100); }
+      if (q.get("miestas")) { c.value = q.get("miestas").split(", ").map(function (v) { var p = find(v); return p ? name(p) : v; }).join(", ").slice(0, 100); }
     }
     var src = qs("[name=source]", form);
     if (src && w.AI && w.AI.source) src.value = w.AI.source();
-    function lt(v) { var p = find(v); return p ? p[0] : v; }
+    function lt(v) { return v.split(", ").map(function (x) { var p = find(x); return p ? p[0] : x; }).join(", "); }
     function done() {
       if (!lead) return later("contract_withdrawal", {});
       var price = { "Vieno automobilio patikra": 150, "Trijų automobilių patikra": 300, "Automobilio parinkimas": 500 };
