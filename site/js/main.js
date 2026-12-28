@@ -74,14 +74,40 @@
     if (e.key === "Escape" && root.classList.contains("nav-open")) { menu(false); burger.focus(); }
   });
 
+  /* ---------- Apatinė juosta ir telefono klaviatūra ----------
+     Kol rašoma, juosta paslėpta. „iPhone“ uždarius klaviatūrą kartais palieka ją ekrano viduryje, todėl
+     po rašymo pamatuojame, kur ji iš tikrųjų atsidūrė, ir grąžiname prie apačios. */
+  var bar = qs(".bar"), vv = w.visualViewport;
+  if (bar) (function () {
+    var used = false, timer = 0;
+    function typing() { var a = d.activeElement; return !!a && a.matches("textarea,input:not([type=radio]):not([type=checkbox]):not([type=hidden])"); }
+    function open() { return !!vv && vv.scale < 1.05 && w.innerHeight - vv.height > 150; }
+    function fix() {
+      if (!used) return;
+      var hide = typing() || open();
+      bar.classList.toggle("off", hide); bar.style.transform = "";
+      if (hide || !vv || vv.scale > 1.05) return;
+      var gap = vv.offsetTop + vv.height - bar.getBoundingClientRect().bottom;
+      if (bar.offsetHeight && Math.abs(gap) > 2) bar.style.transform = "translateY(" + gap + "px)";
+    }
+    function later() { clearTimeout(timer); timer = setTimeout(function () { if (!typing()) w.scrollTo(w.scrollX, w.scrollY); fix(); }, 350); }
+    d.addEventListener("focusin", function () { if (typing()) { used = true; fix(); } });
+    d.addEventListener("focusout", function () { if (used) later(); });
+    if (vv) ["resize", "scroll"].forEach(function (n) { vv.addEventListener(n, function () { if (used) { fix(); later(); } }); });
+    w.addEventListener("scroll", function () { if (used && bar.style.transform) fix(); }, { passive: true });
+  })();
+
   /* ---------- Lupa ant automobilio ---------- */
   var hero = qs("[data-lens]");
   if (hero) (function () {
-    var stage = qs(".stage", hero), xr = qs(".xr", hero), lens = qs(".lens", hero), hint = qs(".hint", hero);
+    var stage = qs(".stage", hero), xr = qs(".xr", hero), lens = qs(".lens", hero), hint = qs(".hint", hero), grab = qs(".grab", hero) || stage, grabbed = false;
     var small = matchMedia("(max-width:1000px)"), x = 0, y = 0, tx = 0, ty = 0, held = 0, on = false, seen = true, t0 = 0, W, H, R;
     function size() {
       W = stage.clientWidth; H = stage.clientHeight; R = small.matches ? Math.min(W * .19, H * .3, 150) : Math.min(W * .105, 210);
       xr.style.setProperty("--lr", R + "px"); lens.style.setProperty("--lr", R + "px");
+      /* ratų apačia nuotraukoje: 62 % telefono kadro, 74 % plataus; kadras gali būti apkirptas (object-fit) */
+      var ih = Math.max(H, small.matches ? W * 900 / 1100 : W / 2);
+      if (grab !== stage) grab.style.height = Math.max(0, H / 2 + ((small.matches ? .62 : .74) - .5) * ih) + "px";
       load();
     }
     function put() {
@@ -108,8 +134,10 @@
       if (still) { x = tx; y = ty; put(); }
       if (hint) hint.hidden = true;
     }
-    hero.addEventListener("pointermove", move, { passive: true });
-    stage.addEventListener("pointerdown", move, { passive: true });
+    /* pelė lupą veda visada, pirštas tik tada, kai palietė automobilį; paimtą lupą galima vesti iki teksto */
+    hero.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || grabbed) move(e); }, { passive: true });
+    grab.addEventListener("pointerdown", function (e) { grabbed = true; move(e); }, { passive: true });
+    ["pointerup", "pointercancel"].forEach(function (n) { w.addEventListener(n, function () { grabbed = false; }); });
     var src = "";
     function load() {
       var u = xr.getAttribute(small.matches ? "data-xm" : "data-x"); if (u === src) return; src = u;

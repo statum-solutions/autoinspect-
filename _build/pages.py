@@ -142,7 +142,7 @@ def pages(t, lang):
 <div class="stage"><picture><source media="(max-width:1000px)" srcset="{asset('img/auto/herom-750.webp')} 750w, {asset('img/auto/herom-1100.webp')} 1100w" sizes="100vw">
 <img src="{asset('img/auto/hero-1600.webp')}" srcset="{asset('img/auto/hero-1600.webp')} 1600w, {asset('img/auto/hero-2400.webp')} 2400w" sizes="100vw" width="2400" height="1200" alt="{H['car']}" fetchpriority="high"></picture>
 <div class="xr" data-x="{asset('img/auto/herox-1600.webp')}" data-xm="{asset('img/auto/heromx-900.webp')}" role="img" aria-label="{H['xray']}"></div>
-<div class="lens" aria-hidden="true"><i></i></div></div>
+<div class="lens" aria-hidden="true"><i></i></div><div class="grab"></div></div>
 <div class="wrap"><div class="txt"><h1>{H['h1']}</h1><p class="lead">{H['lead']}</p>
 <div class="acts"><a class="btn" href="#uzklausa">{u['order']}{icon('arrow-right')}</a><a class="btn line" href="#kaina">{u['prices']}</a></div></div>
 <p class="hint">{icon('magnifying-glass')}{H['lens']}</p></div>
@@ -151,6 +151,7 @@ def pages(t, lang):
     tabs = "".join(f'<li><button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">{icon(ic, "i big")}<span>{n}</span></button></li>'
                    for i, (ic, (n, _)) in enumerate(zip(CHECK_ICONS, t.CHECKS)))
     texts = "".join(f'<div data-t="{i}"{"" if i == 0 else " hidden"}><h3>{n}</h3><p>{d}</p></div>' for i, (n, d) in enumerate(t.CHECKS))
+    pdf = asset(f"pavyzdys/ataskaita-{lang}.pdf")
     home = f"""<section class="scan" data-scan><div class="wrap head"><h2>{H['scan_h']}</h2><p>{H['scan_p']}</p></div>
 <div class="wrap"><div class="car"><div class="pic">{picture("side", H["car"], "(max-width:1400px) 100vw, 1320px")}<div class="over">{picture("sidex", H["xray"], "(max-width:1400px) 100vw, 1320px")}</div><i class="beam"></i>{spots}</div></div>
 <div class="panel"><ul class="tabs">{tabs}</ul><div class="say" aria-live="polite">{texts}</div></div></div></section>
@@ -161,6 +162,9 @@ def pages(t, lang):
 
 <section class="s wrap rep"><div><h2>{H['rep_h']}</h2><p>{H['rep_p']}</p></div>
 <ul class="ticks">{"".join(f"<li>{icon(i, 'i big')}{x}</li>" for i, x in H['rep'])}</ul></section>
+<section class="ex"><div class="wrap"><h2>{H['ex_h']}</h2><p>{H['ex_p']}</p></div>
+<ul class="sheets" tabindex="0" aria-label="{H['ex_h']}">{"".join(f'<li><a href="{pdf}#page={i}" target="_blank" rel="noopener"><img src="{asset(f"img/report/{lang}-{i}.webp")}" width="953" height="1346" loading="lazy" alt="{x}"></a></li>' for i, x in enumerate(H['ex_alt'], 1))}</ul>
+<div class="wrap"><a class="btn" href="{pdf}" target="_blank" rel="noopener">{icon('file-pdf')}{H['ex_b']}</a></div></section>
 
 <section class="how"><div class="wrap"><h2>{H['how_h']}</h2><ol>{"".join(f"<li>{icon(i, 'i big')}<h3>{a}</h3><p>{b}</p></li>" for i, a, b in H['how'])}</ol></div></section>
 
