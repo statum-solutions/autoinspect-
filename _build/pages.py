@@ -144,8 +144,7 @@ def pages(t, lang):
 <div class="xr" data-x="{asset('img/auto/herox-1600.webp')}" data-xm="{asset('img/auto/heromx-900.webp')}" role="img" aria-label="{H['xray']}"></div>
 <div class="lens" aria-hidden="true"><i></i></div><div class="grab"></div></div>
 <div class="wrap"><div class="txt"><h1>{H['h1']}</h1><p class="lead">{H['lead']}</p>
-<div class="acts"><a class="btn" href="#uzklausa">{u['order']}{icon('arrow-right')}</a><a class="btn line" href="#kaina">{u['prices']}</a></div></div>
-<p class="hint">{icon('magnifying-glass')}{H['lens']}</p></div>
+<div class="acts"><a class="btn" href="#uzklausa">{u['order']}{icon('arrow-right')}</a><a class="btn line" href="#kaina">{u['prices']}</a></div></div></div>
 <ul class="facts wrap">{"".join(f"<li>{icon(i, 'i big')}<div><b>{a}</b><span>{b}</span></div></li>" for i, a, b in H['facts'])}</ul></section>"""
     spots = "".join(f'<button type="button" class="spot" style="left:{x}%;top:{y}%" data-i="{i}" tabindex="-1" aria-hidden="true"></button>' for i, (x, y) in enumerate(SPOTS))
     tabs = "".join(f'<li><button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">{icon(ic, "i big")}<span>{n}</span></button></li>'

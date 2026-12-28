@@ -44,7 +44,7 @@ HOME = dict(
     desc="Patikriname naudotą automobilį prieš jums perkant: dažų storis, diagnostika, bandomasis važiavimas. PDF ataskaita su nuotraukomis. Nuo 150 € su PVM.",
     h1="Automobilio patikra prieš perkant",
     lead="Nuvažiuojame pas pardavėją, apžiūrime automobilį nuo dažų iki elektronikos ir paskambiname jums dar stovėdami šalia jo.",
-    lens="Vedžiokite lupą", car="Baltas automobilis tamsioje studijoje", xray="Tas pats automobilis peršviestas: matosi variklis, pavara ir stabdžiai",
+    car="Baltas automobilis tamsioje studijoje", xray="Tas pats automobilis peršviestas: matosi variklis, pavara ir stabdžiai",
     facts=[("map-trifold", "Visa Lietuva", "atvykstame pas pardavėją"), ("clock", "1–2 valandos", "trunka apžiūra"),
            ("phone-call", "Skambutis iš karto", "vos baigę apžiūrą"), ("file-pdf", "PDF ataskaita", "per 30 min.–3 val.")],
     scan_h="Ką matome mes, bet nematote skelbime", scan_p="Kiekviena patikra apima dešimt dalių. Pasirinkite dalį ir pamatysite, kur ji yra ir ką joje tikriname.",

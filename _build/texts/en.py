@@ -44,7 +44,7 @@ HOME = dict(
     desc="We inspect a used car before you buy it: paint thickness, diagnostics, test drive. PDF report with photos. From 150 € including VAT, anywhere in Lithuania.",
     h1="Car inspection before you buy",
     lead="We drive to the seller, go over the car from paint to electronics and call you while we are still standing next to it.",
-    lens="Move the lens", car="White car in a dark studio", xray="The same car seen through: engine, drivetrain and brakes are visible",
+    car="White car in a dark studio", xray="The same car seen through: engine, drivetrain and brakes are visible",
     facts=[("map-trifold", "All of Lithuania", "we go to the seller"), ("clock", "1–2 hours", "on the car"),
            ("phone-call", "A call right away", "as soon as we finish"), ("file-pdf", "PDF report", "in 30 min to 3 hours")],
     scan_h="What we see and the advert does not show", scan_p="Every inspection covers ten areas. Pick one to see where it is and what we check there.",

@@ -92,7 +92,6 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .hero .txt{max-width:min(46%,760px)}
 .hero h1{font-size:clamp(36px,4.3vw,74px)}
 .hero .lead{margin:22px 0 32px;max-width:28em;color:#e4e4e7}
-.hint{position:absolute;right:var(--pad);bottom:16px;display:flex;align-items:center;gap:8px;font-size:15px;color:#c8c8cd}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);padding-block:24px 34px}
 .facts li{display:flex;gap:14px;align-items:center;padding:4px 18px;border-left:1px solid #46464c}
 .facts li:first-child{padding-left:0;border:0}
@@ -361,7 +360,6 @@ tr:last-child td{border:0}
 .hero>div.wrap{min-height:0;padding-block:4px 28px}
 .hero .txt{max-width:none}
 .hero .lead{margin:14px 0 22px}
-.hint{right:var(--pad);bottom:auto;top:-34px}
 .facts{grid-template-columns:1fr 1fr;gap:22px 0;padding-bottom:36px}
 .facts li:nth-child(odd){padding-left:0;border:0}
 .scan .head{grid-template-columns:1fr}
