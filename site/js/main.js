@@ -100,7 +100,7 @@
   /* ---------- Lupa ant automobilio ---------- */
   var hero = qs("[data-lens]");
   if (hero) (function () {
-    var stage = qs(".stage", hero), xr = qs(".xr", hero), lens = qs(".lens", hero), hint = qs(".hint", hero), grab = qs(".grab", hero) || stage, grabbed = false;
+    var stage = qs(".stage", hero), xr = qs(".xr", hero), lens = qs(".lens", hero), grab = qs(".grab", hero) || stage, grabbed = false;
     var small = matchMedia("(max-width:1000px)"), x = 0, y = 0, tx = 0, ty = 0, held = 0, on = false, seen = true, t0 = 0, W, H, R;
     function size() {
       W = stage.clientWidth; H = stage.clientHeight; R = small.matches ? Math.min(W * .19, H * .3, 150) : Math.min(W * .105, 210);
@@ -132,7 +132,6 @@
       if (!small.matches && nx < W * .4) return;
       tx = nx; ty = Math.min(Math.max(ny, 0), H); held = performance.now() + 2500;
       if (still) { x = tx; y = ty; put(); }
-      if (hint) hint.hidden = true;
     }
     /* pelė lupą veda visada, pirštas tik tada, kai palietė automobilį; paimtą lupą galima vesti iki teksto */
     hero.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || grabbed) move(e); }, { passive: true });
