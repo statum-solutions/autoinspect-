@@ -5,7 +5,7 @@ UI = dict(
     services="Services", prices="Prices", guide="Advice", contact="Contact",
     terms_h="Terms", terms="Terms of service", refund="Refunds", privacy="Privacy policy",
     cookies="Cookie policy", cookie_set="Cookie settings", withdraw="Withdraw from contract here",
-    code="Company code", vat="VAT code", vat_note="Prices include VAT.", model="3D car model",
+    code="Company code", vat="VAT code", vat_note="Prices include VAT.", model="3D car models", changed="modified", marks="Car badges belong to their owners, we are not affiliated with the makers.",
     all_services="All services", valid="Valid from", updated="24 December 2026", updated_terms="25 December 2026", info="The inspection is informational.", more="Details",
     country="Lithuania", questions="Questions", from_="from",
 )
@@ -44,7 +44,7 @@ HOME = dict(
     desc="We inspect a used car before you buy it: paint thickness, diagnostics, test drive. PDF report with photos. From 150 € including VAT, anywhere in Lithuania.",
     h1="Car inspection before you buy",
     lead="We drive to the seller, go over the car from paint to electronics and call you while we are still standing next to it.",
-    car="White car in a dark studio", xray="The same car seen through: engine, drivetrain and brakes are visible",
+    ring="Real cars of different makes on platforms, the magnifier sees through one of them", car="White car from the side in a dark studio", xray="The same car seen through: engine, drivetrain and brakes are visible",
     facts=[("map-trifold", "All of Lithuania", "we go to the seller"), ("clock", "1–2 hours", "on the car"),
            ("phone-call", "A call right away", "as soon as we finish"), ("file-pdf", "PDF report", "in 30 min to 3 hours")],
     scan_h="What we see and the advert does not show", scan_p="Every inspection covers ten areas. Pick one to see where it is and what we check there.",

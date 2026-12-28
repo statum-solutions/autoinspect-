@@ -17,7 +17,8 @@ SERVICE_LIST = [
 ]
 CHECK_ICONS = ["paint-roller", "engine", "gear-six", "tire", "lightning", "cpu", "barcode", "seat", "steering-wheel", "handshake"]
 # taškai ant automobilio šono, % paveikslo pločio ir aukščio
-SPOTS = [(41, 47), (15, 47), (34, 61), (87, 62), (5.5, 47), (33, 41), (26, 33), (55, 52), (20, 65), (62, 24)]
+SPOTS = [(64, 47), (18, 42), (31, 61), (77.5, 69), (7.5, 46), (33, 43), (35, 27), (49, 45), (20.5, 69), (62, 20)]
+CARS = 6                                                              # automobiliai rate, tvarka kaip ring.py
 TOWNS = ["Vilnius", "Kaunas", "Klaipėda", "Šiauliai", "Panevėžys", "Alytus", "Marijampolė", "Mažeikiai", "Jonava", "Utena", "Kėdainiai", "Telšiai",
          "Tauragė", "Ukmergė", "Plungė", "Palanga", "Visaginas", "Kretinga", "Radviliškis", "Druskininkai", "Trakai", "Elektrėnai", "Rokiškis",
          "Biržai", "Šilutė", "Jurbarkas"]
@@ -44,6 +45,14 @@ def picture(name, alt, sizes, eager=False, cls="", lazy_src=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (f'<img src="{asset("img/auto/" + files[-1][1].name)}" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" '
             f'alt="{escape(alt)}" {load}{f" class={cls}" if cls else ""}>')
+
+
+def ring():
+    """Pradžios ratas: šešių automobilių kadrai (w platus, m telefono), jų peršvietimai (wx, mx) ir posūkių filmas."""
+    r = {k: [[asset(f"img/ring/{k}{i}-{n}.webp") for n in ns] for i in range(CARS)] for k, ns in (("w", (1600, 2400)), ("m", (750, 1100)))}
+    r.update({k + "x": [asset(f"img/ring/{k}x{i}.webp") for i in range(CARS)] for k in "wm"})
+    r.update({k + "v": asset(f"img/ring/{k}.mp4") for k in "wm"})
+    return r
 
 
 def tag(text, cls=""):
@@ -139,9 +148,9 @@ def pages(t, lang):
     # ---------- Pradžia ----------
     faq_html, faq_ld = faq(H["faq"])
     hero = f"""<section class="hero" data-lens>
-<div class="stage"><picture><source media="(max-width:1000px)" srcset="{asset('img/auto/herom-750.webp')} 750w, {asset('img/auto/herom-1100.webp')} 1100w" sizes="100vw">
-<img src="{asset('img/auto/hero-1600.webp')}" srcset="{asset('img/auto/hero-1600.webp')} 1600w, {asset('img/auto/hero-2400.webp')} 2400w" sizes="100vw" width="2400" height="1200" alt="{H['car']}" fetchpriority="high"></picture>
-<div class="xr" data-x="{asset('img/auto/herox-1600.webp')}" data-xm="{asset('img/auto/heromx-900.webp')}" role="img" aria-label="{H['xray']}"></div>
+<div class="stage" data-ring="{escape(json.dumps(ring()))}"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><picture><source media="(max-width:640px),(max-width:1000px) and (min-height:481px)" srcset="{asset('img/ring/m0-750.webp')} 750w, {asset('img/ring/m0-1100.webp')} 1100w" sizes="100vw">
+<img src="{asset('img/ring/w0-1600.webp')}" srcset="{asset('img/ring/w0-1600.webp')} 1600w, {asset('img/ring/w0-2400.webp')} 2400w" sizes="100vw" width="2400" height="1200" alt="{H['ring']}" fetchpriority="high"></picture><img class="nx" alt="" hidden>
+<div class="xr" role="img" aria-label="{H['xray']}"></div>
 <div class="lens" aria-hidden="true"><i></i></div><div class="grab"></div></div>
 <div class="wrap"><div class="txt"><h1>{H['h1']}</h1><p class="lead">{H['lead']}</p>
 <div class="acts"><a class="btn" href="#uzklausa">{u['order']}{icon('arrow-right')}</a><a class="btn line" href="#kaina">{u['prices']}</a></div></div></div>
@@ -172,8 +181,8 @@ def pages(t, lang):
 <section class="s wrap two"><div><h2>{H['faq_h']}</h2>{faq_html.replace("<details>", "<details open>", 1)}
 <div class="reach"><a class="ct" href="{TEL}">{icon('phone-call', 'i big')}<b>{C['phone']}</b></a><a class="ct" href="{MAIL}">{icon('envelope-simple', 'i big')}<span>{C['email']}</span></a></div></div>
 <div class="box"><h2>{H['form_h']}</h2><p>{H['form_p']} <a href="{TEL}"><b>{C['phone']}</b></a></p>{form()}</div></section>"""
-    pre = (f'<link rel="preload" as="image" href="{asset("img/auto/hero-1600.webp")}" imagesrcset="{asset("img/auto/hero-1600.webp")} 1600w, {asset("img/auto/hero-2400.webp")} 2400w" imagesizes="100vw" media="(min-width:1001px)" fetchpriority="high">\n'
-           f'<link rel="preload" as="image" href="{asset("img/auto/herom-750.webp")}" imagesrcset="{asset("img/auto/herom-750.webp")} 750w, {asset("img/auto/herom-1100.webp")} 1100w" imagesizes="100vw" media="(max-width:1000px)" fetchpriority="high">\n')
+    pre = (f'<link rel="preload" as="image" href="{asset("img/ring/w0-1600.webp")}" imagesrcset="{asset("img/ring/w0-1600.webp")} 1600w, {asset("img/ring/w0-2400.webp")} 2400w" imagesizes="100vw" media="(min-width:1001px),(min-width:641px) and (max-height:480px)" fetchpriority="high">\n'
+           f'<link rel="preload" as="image" href="{asset("img/ring/m0-750.webp")}" imagesrcset="{asset("img/ring/m0-750.webp")} 750w, {asset("img/ring/m0-1100.webp")} 1100w" imagesizes="100vw" media="(max-width:640px),(max-width:1000px) and (min-height:481px)" fetchpriority="high">\n')
     out = [dict(path="/", title=H["title"], desc=H["desc"], hero=hero, body=home, ld=[faq_ld], preload=pre)]
     if lang == "lt":
         out[0]["file"] = "index.html"
