@@ -5,7 +5,7 @@ UI = dict(
     services="Paslaugos", prices="Kainos", guide="Patarimai", contact="Kontaktai",
     terms_h="Sąlygos", terms="Paslaugų teikimo sąlygos", refund="Pinigų grąžinimas", privacy="Privatumo politika",
     cookies="Slapukų politika", cookie_set="Slapukų nustatymai", withdraw="Atsisakyti sutarties čia",
-    code="Įmonės kodas", vat="PVM kodas", vat_note="Kainos nurodytos su PVM.", model="3D automobilio modelis",
+    code="Įmonės kodas", vat="PVM kodas", vat_note="Kainos nurodytos su PVM.", model="3D automobilių modeliai", changed="pakeisti", marks="Automobilių ženklai priklauso jų savininkams, su gamintojais nesame susiję.",
     all_services="Visos paslaugos", valid="Galioja nuo", updated="2026 m. gruodžio 24 d.", updated_terms="2026 m. gruodžio 25 d.", info="Patikra yra informacinio pobūdžio.", more="Plačiau",
     country="Lietuva", questions="Klausimai", from_="nuo",
 )
@@ -44,7 +44,7 @@ HOME = dict(
     desc="Patikriname naudotą automobilį prieš jums perkant: dažų storis, diagnostika, bandomasis važiavimas. PDF ataskaita su nuotraukomis. Nuo 150 € su PVM.",
     h1="Automobilio patikra prieš perkant",
     lead="Nuvažiuojame pas pardavėją, apžiūrime automobilį nuo dažų iki elektronikos ir paskambiname jums dar stovėdami šalia jo.",
-    car="Baltas automobilis tamsioje studijoje", xray="Tas pats automobilis peršviestas: matosi variklis, pavara ir stabdžiai",
+    ring="Tikri skirtingų markių automobiliai ant platformų, didinamasis stiklas peršviečia vieną iš jų", car="Baltas automobilis iš šono tamsioje studijoje", xray="Tas pats automobilis peršviestas: matosi variklis, pavara ir stabdžiai",
     facts=[("map-trifold", "Visa Lietuva", "atvykstame pas pardavėją"), ("clock", "1–2 valandos", "trunka apžiūra"),
            ("phone-call", "Skambutis iš karto", "vos baigę apžiūrą"), ("file-pdf", "PDF ataskaita", "per 30 min.–3 val.")],
     scan_h="Ką matome mes, bet nematote skelbime", scan_p="Kiekviena patikra apima dešimt dalių. Pasirinkite dalį ir pamatysite, kur ji yra ir ką joje tikriname.",

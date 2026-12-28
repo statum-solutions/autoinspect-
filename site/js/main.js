@@ -98,38 +98,101 @@
   })();
 
   /* ---------- Lupa ant automobilio ---------- */
+  /* Automobiliai stovi ant platformų rate. Lupa pereina per priekinį, ratas pasisuka, atvažiuoja kitas.
+     Stovintis kadras yra nuotrauka, posūkis yra trumpas filmo gabalas; be filmo kadrai tiesiog pasikeičia. */
   var hero = qs("[data-lens]");
   if (hero) (function () {
-    var stage = qs(".stage", hero), xr = qs(".xr", hero), lens = qs(".lens", hero), grab = qs(".grab", hero) || stage, grabbed = false;
-    var small = matchMedia("(max-width:1000px)"), x = 0, y = 0, tx = 0, ty = 0, held = 0, on = false, seen = true, t0 = 0, W, H, R;
+    var stage = qs(".stage", hero), xr = qs(".xr", hero), lens = qs(".lens", hero), grab = qs(".grab", hero), first = qs("picture img", stage), nx = qs(".nx", stage), film = qs("video", stage);
+
+    var ring = JSON.parse(stage.getAttribute("data-ring")), N = ring.w.length, small = matchMedia("(max-width:640px),(max-width:1000px) and (min-height:481px)");   /* telefono kadras; gulsčiam telefonui tinka platus */
+    var FPS = 30, HOLD = 12, MOVE = 47, PASS = 6000;   /* kadrai filme: stovi, sukasi; lupos kelias per automobilį, ms */
+    var x = 0, y = 0, tx = 0, ty = 0, held = 0, on = false, seen = true, grabbed = false, W, H, R;
+    var cur = 0, pass = 0, last = 0, turning = false, pending = "", ready = null, filmKey = "", filmOk = false;
+
+    function key() { return small.matches ? "m" : "w"; }
+    function shot(i) { var need = W * (w.devicePixelRatio || 1), k = key(); return ring[k][i][need > (k === "m" ? 750 : 1600) ? 1 : 0]; }
     function size() {
       W = stage.clientWidth; H = stage.clientHeight; R = small.matches ? Math.min(W * .19, H * .3, 150) : Math.min(W * .105, 210);
       xr.style.setProperty("--lr", R + "px"); lens.style.setProperty("--lr", R + "px");
-      /* ratų apačia nuotraukoje: 62 % telefono kadro, 74 % plataus; kadras gali būti apkirptas (object-fit) */
+      /* ratų apačia yra ties 74 % kadro aukščio; kadras gali būti apkirptas (object-fit) */
       var ih = Math.max(H, small.matches ? W * 900 / 1100 : W / 2);
-      if (grab !== stage) grab.style.height = Math.max(0, H / 2 + ((small.matches ? .62 : .74) - .5) * ih) + "px";
-      load();
+      grab.style.height = Math.max(0, H / 2 + .24 * ih) + "px";
+      if (filmKey !== key()) { filmKey = key(); if (!turning) show(cur); getFilm(); }
     }
     function put() {
       [xr, lens].forEach(function (el) { el.style.setProperty("--lx", x.toFixed(1) + "px"); el.style.setProperty("--ly", y.toFixed(1) + "px"); });
     }
-    function idle(t) {   /* lėtas kelias nuo variklio iki galinio rato */
-      var a = t / 3400, m = small.matches;
-      tx = W * (m ? .5 + .3 * Math.sin(a) : .66 + .25 * Math.sin(a));
-      ty = H * (m ? .5 + .07 * Math.sin(a * 2.1) : .53 + .06 * Math.sin(a * 2.1));
+    function idle() {   /* nuo priekio iki galinio rato */
+      var a = pass * Math.PI, m = small.matches, k = .5 - .5 * Math.cos(a);
+      tx = W * (m ? .24 + .52 * k : .52 + .34 * k);
+      ty = H * (.51 - .035 * Math.sin(a * 2));
+    }
+    function get(u) {
+      return new Promise(function (ok) { var im = new Image(); im.onload = im.onerror = function () { ok(im); }; im.src = u; });
+    }
+    /* nuotrauka ir peršvietimas parodomi tik visiškai atsiųsti */
+    function show(i) {
+      var k = key(), u = ring[k + "x"][i], s = i ? shot(i) : ""; pending = u;
+      return Promise.all([get(u), s ? get(s) : first.decode ? first.decode().catch(function () {}) : 0]).then(function () {
+        if (pending !== u) return;
+        cur = i;
+        if (s) nx.src = s;
+        return (s && nx.decode ? nx.decode().catch(function () {}) : Promise.resolve()).then(function () {
+          nx.hidden = !s; nx.classList.remove("off"); first.classList.toggle("off", !!s);
+          xr.style.backgroundImage = "url(" + u + ")"; xr.classList.remove("off");
+          lens.classList.add("on"); run(); ahead();
+        });
+      });
+    }
+    function ahead() {   /* kitas automobilis atsiunčiamas iš anksto */
+      var i = (cur + 1) % N, k = key(); ready = null;
+      if (still) return;
+      Promise.all([get(ring[k + "x"][i]), get(shot(i))]).then(function () { ready = i; });
+    }
+    function getFilm() {
+      var k = filmKey, c = navigator.connection; filmOk = false;
+      if (still || !w.fetch || (c && c.saveData)) return;
+      fetch(ring[k + "v"]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        if (k !== filmKey) return;
+        if (film.src) URL.revokeObjectURL(film.src);
+        film.src = URL.createObjectURL(b); film.load(); filmOk = true;
+      }).catch(function () {});
+    }
+    function stop(i) { return (i * (HOLD + MOVE) + 2) / FPS; }
+    function turn() {
+      var i = ready, from = stop(cur), to = stop(cur + 1) + 1 / FPS, k = filmKey, t0 = performance.now(), bare = false;
+      turning = true; xr.classList.add("off"); pass = 0;
+      function end() {
+        film.pause();
+        show(i).then(function () { turning = false; });
+      }
+      if (!filmOk) return setTimeout(end, 350);
+      try { film.currentTime = from; } catch (e) { return end(); }
+      var p = film.play(); if (p && p.catch) p.catch(function () { filmOk = false; });
+      (function watch() {
+        var t = film.currentTime;
+        if (!filmOk || k !== filmKey || performance.now() - t0 > 6000) return end();
+        if (!bare && t > from + .1 && t < to) { bare = true; nx.classList.add("off"); first.classList.add("off"); }
+        if (t >= to) { film.pause(); if (t > to + .25) film.currentTime = to; return end(); }
+        w.requestAnimationFrame(watch);
+      })();
     }
     function step(t) {
-      if (!seen) { on = false; return; }
-      t0 = t0 || t;
-      if (t > held) idle(t - t0);
-      var k = t > held ? .045 : .2;
+      if (!seen && !turning) { on = false; return; }
+      var dt = Math.min(t - last, 60); last = t;
+      if (t > held) {
+        if (!turning) pass += dt / PASS;
+        if (pass >= 1) { if (ready !== null) turn(); else pass = 1; }
+        idle();
+      }
+      var k = t > held ? .06 : .2;
       x += (tx - x) * k; y += (ty - y) * k; put();
       w.requestAnimationFrame(step);
     }
-    function run() { if (!on && !still) { on = true; w.requestAnimationFrame(step); } }
+    function run() { if (!on && !still) { on = true; last = performance.now(); w.requestAnimationFrame(step); } }
     function move(e) {
       var r = stage.getBoundingClientRect(), nx = e.clientX - r.left, ny = e.clientY - r.top;
-      if (!small.matches && nx < W * .4) return;
+      if (w.innerWidth > 1000 && nx < W * .4) return;   /* kairėje yra tekstas */
       tx = nx; ty = Math.min(Math.max(ny, 0), H); held = performance.now() + 2500;
       if (still) { x = tx; y = ty; put(); }
     }
@@ -137,14 +200,8 @@
     hero.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || grabbed) move(e); }, { passive: true });
     grab.addEventListener("pointerdown", function (e) { grabbed = true; move(e); }, { passive: true });
     ["pointerup", "pointercancel"].forEach(function (n) { w.addEventListener(n, function () { grabbed = false; }); });
-    var src = "";
-    function load() {
-      var u = xr.getAttribute(small.matches ? "data-xm" : "data-x"); if (u === src) return; src = u;
-      var im = new Image();
-      im.onload = function () { if (src !== u) return; xr.style.backgroundImage = "url(" + u + ")"; lens.classList.add("on"); run(); };
-      im.src = u;
-    }
-    function start() { size(); idle(0); x = tx; y = ty; put(); w.addEventListener("resize", size); }
+    d.addEventListener("visibilitychange", function () { if (turning && filmOk) { if (d.hidden) film.pause(); else film.play().catch(function () { filmOk = false; }); } });
+    function start() { pass = still ? .3 : 0; size(); idle(); x = tx; y = ty; put(); w.addEventListener("resize", size); }
     d.readyState === "complete" ? start() : w.addEventListener("load", start);
     if (w.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && lens.classList.contains("on")) run(); }).observe(stage);
   })();
