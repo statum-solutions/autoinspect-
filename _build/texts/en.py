@@ -54,6 +54,8 @@ HOME = dict(
     rep_p="We fill in the inspection in our own app right beside the car, so photos and notes go straight into the report. Every item has a clear status, and the last page gives our recommendation. The decision to buy is yours.",
     rep=[("images", "Photos and videos of every finding"), ("list-checks", "A status for every part we checked"),
          ("wrench", "Approximate repair costs"), ("seal-check", "The inspector's conclusion and advice")],
+    ex_h="What the report looks like", ex_p="An example based on a real inspection of ours. Client, seller and VIN details are removed and the text is shortened.", ex_b="Open the example PDF",
+    ex_alt=['Vehicle data, summary and recommendation', 'Defects found, with photos', 'Photo of a defect with a paint thickness gauge', 'Engine, diagnostics, test drive and interior'],
     how_h="How it goes",
     how=[("link", "You send the advert", "A link and the town are enough. We confirm the price and tell you when we can go."),
          ("handshake", "We arrange it with the seller", "We call them ourselves. Once the time is set, you pay the deposit."),

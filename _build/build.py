@@ -53,7 +53,7 @@ def loc(path, lang):
 
 def localize(html, lang):
     """Pakeičia vidines nuorodas; nežinomas adresas sustabdo surinkimą."""
-    return re.sub(r'((?:href|data-next|data-href|data-policy)=")(/(?!css|js|img|fonts|send)[^"]*)"',
+    return re.sub(r'((?:href|data-next|data-href|data-policy)=")(/(?!css|js|img|fonts|pavyzdys|send)[^"]*)"',
                   lambda m: f'{m[1]}{loc(m[2], lang)}"', html)
 
 

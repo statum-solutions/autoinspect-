@@ -54,6 +54,8 @@ HOME = dict(
     rep_p="Patikrą pildome savo programėlėje tiesiai prie automobilio, todėl nuotraukos ir pastabos iš karto patenka į ataskaitą. Prie kiekvieno punkto matote aiškią būseną, o pabaigoje rasite mūsų rekomendaciją. Pirkti ar ne, sprendžiate jūs.",
     rep=[("images", "Nuotraukos ir vaizdo įrašai prie kiekvieno radinio"), ("list-checks", "Būsena prie kiekvienos patikrintos dalies"),
          ("wrench", "Orientacinės remonto kainos"), ("seal-check", "Inspektoriaus išvada ir rekomendacija")],
+    ex_h="Taip atrodo ataskaita", ex_p="Pavyzdys pagal tikrą mūsų patikrą. Kliento, pardavėjo ir VIN duomenys pašalinti, tekstas sutrumpintas.", ex_b="Atidaryti pavyzdį PDF",
+    ex_alt=['Automobilio duomenys, santrauka ir rekomendacija', 'Rasti defektai su nuotraukomis', 'Defekto nuotrauka su dažų storio matuokliu', 'Variklis, diagnostika, važiavimas ir salonas'],
     how_h="Kaip viskas vyksta",
     how=[("link", "Atsiunčiate skelbimą", "Užtenka nuorodos ir miesto. Patvirtiname kainą ir pasakome, kada galime važiuoti."),
          ("handshake", "Susitariame su pardavėju", "Skambiname jam patys. Kai laikas aiškus, sumokate avansą."),
